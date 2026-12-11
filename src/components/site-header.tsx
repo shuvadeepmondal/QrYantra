@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import ThemeToggle from "@/components/layout/theme-toggle"
+import InstallButton from "@/components/pwa/install-button"
 import { Github } from 'lucide-react'
 
 export default function SiteHeader() {
@@ -39,6 +40,7 @@ export default function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <InstallButton />
           <ThemeToggle />
         </div>
       </div>

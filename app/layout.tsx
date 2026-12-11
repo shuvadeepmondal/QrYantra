@@ -1,7 +1,8 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { GeistSans } from 'geist/font/sans'
 import { GeistMono } from 'geist/font/mono'
 import { Analytics } from '@vercel/analytics/next'
+import SwRegister from '@/components/pwa/sw-register'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -12,6 +13,21 @@ export const metadata: Metadata = {
     shortcut: '/QrYantra.png',
     apple: '/QrYantra.png',
   },
+  appleWebApp: {
+    capable: true,
+    title: 'QrYantra',
+    statusBarStyle: 'default',
+  },
+}
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#09090b' },
+  ],
 }
 
 export default function RootLayout({
@@ -32,6 +48,7 @@ html {
       </head>
       <body>
         {children}
+        <SwRegister />
         <Analytics />
       </body>
     </html>
