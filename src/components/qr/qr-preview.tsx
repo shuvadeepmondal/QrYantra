@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useMemo, useRef, useState } from "react"
-import QRCode from "qrcode"
+import * as QRCode from "qrcode"
 import { useQR } from "@/contexts/qr-context"
 import { Download, Copy, Check, ImageDown, RefreshCcw } from 'lucide-react'
 
@@ -25,6 +25,8 @@ export default function QRPreview() {
       if (!settings.text?.trim()) {
         setDataUrl("")
         setSvgText("")
+        canvasRef.current = null
+        setLoading(false)
         return
       }
       setLoading(true)
