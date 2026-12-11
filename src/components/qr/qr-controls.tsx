@@ -17,13 +17,9 @@ export default function QRControls() {
   }, [hydrated])
 
   // Debounce text updates for smoother typing
-  useDebouncedEffect(
-    () => {
-      setSettings((s) => ({ ...s, text: tempText }))
-    },
-    [tempText],
-    250
-  )
+  useDebouncedEffect(() => {
+    setSettings((s) => (s.text === tempText ? s : { ...s, text: tempText }))
+  }, 250)
 
   const fileName = useMemo(() => settings.logoFile?.name ?? "", [settings.logoFile])
 
@@ -280,15 +276,9 @@ function normalizeHex(v: string) {
   return s
 }
 
-function useDebouncedEffect(effect: () => void, deps: any[], delay: number) {
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const memoDeps = useMemo(() => deps, deps)
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  return useMemo(() => {
-    let timeout: number | undefined
-    return () => {
-      window.clearTimeout(timeout)
-      timeout = window.setTimeout(effect, delay)
-    }
-  }, [effect, delay, memoDeps])()
+function useDebouncedEffect(effect: () => void, delay: number) {
+  useEffect(() => {
+    const timeout = window.setTimeout(effect, delay)
+    return () => window.clearTimeout(timeout)
+  })
 }
