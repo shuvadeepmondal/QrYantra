@@ -3,49 +3,115 @@
 import SiteHeader from "@/components/site-header"
 import SiteFooter from "@/components/site-footer"
 import { QRProvider } from "@/contexts/qr-context"
+import { useBodyBgSync } from "@/hooks/use-body-bg-sync"
 import QRControls from "@/components/qr/qr-controls"
 import QRPreview from "@/components/qr/qr-preview"
-import { Info } from 'lucide-react'
+import { Check } from "lucide-react"
+
+const NOTES = [
+  "PNG export composites a centre logo overlay when one is uploaded.",
+  "SVG export stays pure vector and excludes the logo overlay.",
+  "Raise error correction to Q or H whenever a logo is present.",
+]
+
+const REPORT = [
+  { label: "Processing location", value: "Local browser" },
+  { label: "Content uploaded", value: "0 bytes" },
+  { label: "Account required", value: "None" },
+  { label: "Offline capable", value: "Yes" },
+]
 
 export default function GeneratorPage() {
+  useBodyBgSync(".forest")
+
   return (
     <QRProvider>
-      <div className="min-h-screen bg-background text-foreground transition-colors duration-300">
+      <div className="forest min-h-screen bg-background text-foreground transition-colors duration-300">
         <SiteHeader />
 
-        <main className="mx-auto max-w-6xl px-4 sm:px-6 py-8">
-          <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/70 dark:bg-zinc-900/50 p-4 sm:p-6 shadow-sm">
-              <h2 className="text-base font-semibold flex items-center gap-2 mb-4">
-                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden />
-                Generator Controls
-              </h2>
-              <QRControls />
-            </div>
-
-            <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/70 dark:bg-zinc-900/50 p-4 sm:p-6 shadow-sm">
-              <h2 className="text-base font-semibold mb-4">Live Preview & Export</h2>
-              <QRPreview />
-            </div>
-          </section>
-
-          <section className="mt-8 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/60 dark:bg-zinc-900/40 p-4 sm:p-6">
-            <div className="flex items-start gap-3">
-              <div className="mt-1">
-                <Info className="h-5 w-5 text-emerald-600 dark:text-emerald-400" aria-hidden />
-              </div>
-              <div className="text-sm leading-relaxed text-gray-600 dark:text-zinc-300">
-                <p className="mb-2">
-                  This is a client-only React app. QR codes are generated in your browser using canvas, so no data is uploaded to a server.
+        <main>
+          <section className="grid-texture border-b border-border">
+            <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-9 sm:px-6 sm:py-11 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+              <div className="max-w-xl">
+                <p className="eyebrow">Generator</p>
+                <h1 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
+                  Tune every detail, export when it looks right.
+                </h1>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                  Configure content, colours, output and branding while a live, scan-accurate preview redraws with
+                  every change. Everything is encoded in this browser.
                 </p>
-                <ul className="list-disc pl-5 space-y-1">
-                  <li>PNG downloads support optional logo overlays for better branding.</li>
-                  <li>SVG downloads prioritize sharp vector output and exclude logo overlays.</li>
-                  <li>Use error correction to improve scan reliability when adding logos.</li>
-                </ul>
               </div>
+              <p className="shrink-0 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                Local canvas · PNG · SVG · No uploads
+              </p>
             </div>
           </section>
+
+          <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+            <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_420px] xl:grid-cols-[minmax(0,1fr)_460px]">
+              <section className="rounded-xl border border-border bg-card shadow-card">
+                <header className="flex items-center justify-between gap-4 border-b border-border px-5 py-4 sm:px-6">
+                  <h2 className="text-sm font-medium">Configuration</h2>
+                  <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                    01 — 04
+                  </span>
+                </header>
+                <div className="p-5 sm:p-6">
+                  <QRControls />
+                </div>
+              </section>
+
+              <section className="rounded-xl border border-border bg-card shadow-card lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
+                <header className="sticky top-0 flex items-center justify-between gap-4 border-b border-border bg-card px-5 py-4 sm:px-6">
+                  <h2 className="flex items-center gap-2 text-sm font-medium">
+                    <span className="h-2 w-2 rounded-full bg-brand" aria-hidden="true" />
+                    Live preview
+                  </h2>
+                  <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                    PNG · SVG
+                  </span>
+                </header>
+                <div className="p-5 sm:p-6">
+                  <QRPreview />
+                </div>
+              </section>
+            </div>
+
+            <div className="mt-6 grid gap-6 lg:grid-cols-[1.5fr_1fr]">
+              <section className="rounded-xl border border-border bg-card p-5 sm:p-6">
+                <h2 className="eyebrow">Export notes</h2>
+                <ul className="mt-4 grid gap-3">
+                  {NOTES.map((note) => (
+                    <li key={note} className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-text" strokeWidth={2.5} aria-hidden="true" />
+                      {note}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              <section className="rounded-xl border border-border bg-card p-5 sm:p-6">
+                <div className="flex items-center justify-between border-b border-border pb-3">
+                  <span className="flex items-center gap-2 text-sm font-medium">
+                    <span className="h-2 w-2 rounded-full bg-brand" aria-hidden="true" />
+                    Local session
+                  </span>
+                  <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                    Report
+                  </span>
+                </div>
+                <dl className="divide-y divide-border">
+                  {REPORT.map((row) => (
+                    <div key={row.label} className="flex items-center justify-between gap-4 py-3 text-sm">
+                      <dt className="text-muted-foreground">{row.label}</dt>
+                      <dd className="font-mono text-brand-text">{row.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            </div>
+          </div>
         </main>
 
         <SiteFooter />

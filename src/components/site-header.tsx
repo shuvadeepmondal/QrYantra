@@ -3,57 +3,32 @@
 import Link from "next/link"
 import ThemeToggle from "@/components/layout/theme-toggle"
 import InstallButton from "@/components/pwa/install-button"
-import { Github } from 'lucide-react'
 
 export default function SiteHeader() {
   return (
-    <header className="sticky top-0 z-10 border-b border-border bg-background/80 backdrop-blur transition-colors duration-base ease-premium supports-[backdrop-filter]:bg-background/70">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <div className="flex items-center gap-2">
-          <Link
-            href="/"
-            className="group flex items-center gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/QrYantra.png" alt="QrYantra logo" className="h-9 w-9 rounded-lg object-contain shadow-card" />
-            <div className="flex flex-col leading-tight">
-              <span className="font-display text-[15px] font-semibold tracking-tight transition-opacity duration-fast group-hover:opacity-80">
-                QrYantra
-              </span>
-              <span className="text-xs text-muted-foreground">Beautiful QR Codes</span>
-            </div>
-          </Link>
-        </div>
+    <header className="nav-surface sticky top-0 z-50 px-3 sm:px-4">
+      <div className="mx-auto mt-4 flex w-full max-w-[1110px] items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#0C1311]/90 px-4 py-3 shadow-[0_1px_3px_rgba(0,0,0,0.3),0_14px_34px_-18px_rgba(0,0,0,0.65)] backdrop-blur supports-[backdrop-filter]:bg-[#0C1311]/75 sm:mt-5 sm:gap-6 sm:px-8 sm:py-4">
+        <Link
+          href="/"
+          className="group flex min-w-0 items-center gap-2.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/70 sm:gap-3"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/QrYantra.png"
+            alt="QrYantra logo"
+            className="h-9 w-9 shrink-0 rounded-lg object-contain sm:h-11 sm:w-11"
+          />
+          <span className="flex min-w-0 flex-col leading-tight">
+            <span className="truncate font-display text-[15px] font-semibold tracking-tight text-white transition-opacity duration-fast ease-premium group-hover:opacity-85">
+              QrYantra
+            </span>
+            <span className="hidden text-xs text-white/55 sm:block">Powered by SDM</span>
+          </span>
+        </Link>
 
-        <nav className="hidden items-center gap-1 text-sm sm:flex">
-          <Link
-            href="/"
-            className="rounded-md px-3 py-2 text-muted-foreground transition-colors duration-fast ease-premium hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          >
-            Home
-          </Link>
-          <Link
-            href="/generator"
-            className="rounded-md px-3 py-2 text-muted-foreground transition-colors duration-fast ease-premium hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          >
-            Generator
-          </Link>
-          <a
-            href="https://github.com"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-md px-3 py-2 text-muted-foreground transition-colors duration-fast ease-premium hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            aria-label="View source on GitHub"
-            title="View source on GitHub"
-          >
-            <Github className="h-4 w-4" />
-            <span>Source</span>
-          </a>
-        </nav>
-
-        <div className="flex items-center gap-2">
-          <InstallButton />
+        <div className="flex shrink-0 items-center gap-2">
           <ThemeToggle />
+          <InstallButton />
         </div>
       </div>
     </header>

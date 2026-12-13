@@ -1,9 +1,9 @@
 "use client"
 
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import * as QRCode from "qrcode"
 import { useQR } from "@/contexts/qr-context"
-import { Download, Copy, Check, ImageDown, RefreshCcw } from 'lucide-react'
+import { Download, Copy, Check, ImageDown, RefreshCcw } from "lucide-react"
 
 export default function QRPreview() {
   const { settings } = useQR()
@@ -91,34 +91,36 @@ export default function QRPreview() {
   return (
     <div className="grid gap-4">
       <div
-        className="relative aspect-square w-full overflow-hidden rounded-xl border border-border bg-[linear-gradient(120deg,rgba(32,33,36,.05),transparent),linear-gradient(0deg,rgba(32,33,36,.02),transparent)] grid place-items-center"
+        className="relative aspect-square w-full overflow-hidden rounded-lg border border-border bg-surface grid-texture"
         aria-live="polite"
       >
-        <div className="absolute inset-0 pointer-events-none [mask-image:radial-gradient(transparent,black_70%)]" />
+        <div className="absolute inset-0 grid place-items-center p-6 sm:p-7">
+          {dataUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={dataUrl || "/placeholder.svg"}
+              alt="Generated QR code preview"
+              className="max-h-full max-w-full object-contain border border-border shadow-soft"
+            />
+          ) : (
+            <p className="max-w-[26ch] text-center text-sm leading-relaxed text-muted-foreground">
+              Enter content to preview your QR code here.
+            </p>
+          )}
+        </div>
         {loading && (
           <div className="absolute inset-0 grid place-items-center">
             <div className="flex flex-col items-center gap-3">
-              <RefreshCcw className="h-5 w-5 animate-spin text-foreground" />
-              <span className="text-xs text-muted-foreground">Generating...</span>
+              <RefreshCcw className="h-5 w-5 animate-spin text-brand-text" aria-hidden="true" />
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                Generating
+              </span>
             </div>
-          </div>
-        )}
-        {dataUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            key={dataUrl}
-            src={dataUrl || "/placeholder.svg"}
-            alt="Generated QR code preview"
-            className="w-full h-full object-contain animate-in fade-in zoom-in-50 duration-300"
-          />
-        ) : (
-          <div className="text-center text-sm text-muted-foreground px-6">
-            Enter content on the left to preview your QR code here.
           </div>
         )}
       </div>
 
-      <div className="grid sm:grid-cols-3 gap-2">
+      <div className="grid gap-2 sm:grid-cols-3">
         <button
           type="button"
           onClick={() => downloadPNG(canvasRef.current, suggestedFileName(settings.text))}
@@ -152,14 +154,47 @@ export default function QRPreview() {
           className="btn btn-outline"
           aria-disabled={!dataUrl}
         >
-          {copied === "png" ? <Check className="h-4 w-4 text-foreground" /> : <Copy className="h-4 w-4" />}
+          {copied === "png" ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
           {copied === "png" ? "Copied" : "Copy PNG"}
         </button>
       </div>
 
-      <p className="text-xs text-muted-foreground">
-        SVG export is vector and logo-free. PNG export includes logo overlays when provided.
-      </p>
+      <dl className="divide-y divide-border rounded-lg border border-border">
+        <ReadoutRow label="Size">{settings.size} px</ReadoutRow>
+        <ReadoutRow label="Margin">{settings.margin} modules</ReadoutRow>
+        <ReadoutRow label="Error correction">{settings.ecc}</ReadoutRow>
+        <ReadoutRow label="Colours">
+          <span className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1">
+            <span className="flex items-center gap-1.5">
+              <span
+                className="h-3.5 w-3.5 rounded-sm border border-border"
+                style={{ backgroundColor: settings.colorDark }}
+                aria-hidden="true"
+              />
+              {settings.colorDark}
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span
+                className="h-3.5 w-3.5 rounded-sm border border-border"
+                style={{ backgroundColor: settings.colorLight }}
+                aria-hidden="true"
+              />
+              {settings.colorLight}
+            </span>
+          </span>
+        </ReadoutRow>
+      </dl>
+
+      <p className="hint">SVG export is vector and logo-free. PNG export includes logo overlays when provided.</p>
+    </div>
+  )
+}
+
+function ReadoutRow({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="flex items-center justify-between gap-4 px-3.5 py-2.5 text-sm">
+      <dt className="shrink-0 text-muted-foreground">{label}</dt>
+      <dd className="min-w-0 text-right font-mono text-brand-text">{children}</dd>
     </div>
   )
 }

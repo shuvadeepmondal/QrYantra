@@ -6,6 +6,14 @@
   .text-balance {
     text-wrap: balance;
   }
+
+  /* Subtle technical grid — foreground-tinted so it adapts to theme */
+  .grid-texture {
+    background-image:
+      linear-gradient(to right, hsl(var(--foreground) / 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--foreground) / 0.04) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
 }
 
 @layer base {
@@ -157,6 +165,71 @@
     --sidebar-accent-foreground: 43 26% 94.7%;
     --sidebar-border: 43 8% 16.7%;
     --sidebar-ring: 43 26% 94.7%;
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Product design language — technical forest (Phase 2 homepage,           */
+/* Phase 3 generator). Scoped to .forest so any legacy surface can opt out */
+/* of the palette while every product page shares one identity.            */
+/* ---------------------------------------------------------------------- */
+@layer base {
+  .forest {
+    /* Surfaces — cool light neutral that sits under emerald */
+    --background: 150 14% 95%; /* #F1F5F3 */
+    --foreground: 165 12% 7%; /* #101413 */
+    --card: 0 0% 100%;
+    --card-foreground: 165 12% 7%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 165 12% 7%;
+
+    /* Accents */
+    --primary: 160 84% 22%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 150 13% 93%;
+    --secondary-foreground: 165 12% 7%;
+    --muted: 150 13% 93%;
+    --muted-foreground: 164 6% 38%; /* muted grey, AA on background */
+    --accent: 152 40% 92%;
+    --accent-foreground: 165 12% 7%;
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Structure — restrained borders */
+    --border: 150 11% 89%;
+    --input: 150 11% 89%;
+    --ring: 160 84% 22%;
+
+    --surface: 0 0% 100%;
+    --surface-muted: 150 13% 93%;
+  }
+
+  .dark .forest {
+    /* Deep forest green, almost black — matches the privacy section */
+    --background: 162 24% 6%; /* #0C1311 */
+    --foreground: 150 8% 94%; /* #EFF2F1 */
+    --card: 162 20% 9%; /* #121A17 */
+    --card-foreground: 150 8% 94%;
+    --popover: 162 20% 9%;
+    --popover-foreground: 150 8% 94%;
+
+    --primary: 159 100% 50%; /* logo mint */
+    --primary-foreground: 160 45% 6%;
+    --secondary: 160 15% 12%;
+    --secondary-foreground: 150 8% 94%;
+    --muted: 160 15% 12%;
+    --muted-foreground: 162 5% 62%; /* muted grey */
+    --accent: 160 22% 14%;
+    --accent-foreground: 150 8% 94%;
+    --destructive: 0 62.8% 45%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 160 13% 16%;
+    --input: 160 13% 16%;
+    --ring: 159 100% 50%;
+
+    --surface: 162 20% 9%;
+    --surface-muted: 160 15% 12%;
   }
 }
 
@@ -312,6 +385,90 @@
     background-position: right 0.75rem center;
   }
 
+  /* Range slider — thin track, brand thumb, no native chrome */
+  .range {
+    @apply w-full cursor-pointer appearance-none bg-transparent;
+    height: 18px;
+  }
+  .range::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 999px;
+    background: hsl(var(--muted));
+  }
+  .range::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    margin-top: -6px;
+    border-radius: 999px;
+    background: hsl(var(--primary));
+    border: 2px solid hsl(var(--card));
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    transition: box-shadow var(--duration-fast) var(--ease-out);
+  }
+  .range::-moz-range-track {
+    height: 4px;
+    border-radius: 999px;
+    background: hsl(var(--muted));
+  }
+  .range::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    background: hsl(var(--primary));
+    border: 2px solid hsl(var(--card));
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  }
+  .range:focus-visible {
+    outline: none;
+  }
+  .range:focus-visible::-webkit-slider-thumb {
+    box-shadow: var(--focus-ring);
+  }
+  .range:focus-visible::-moz-range-thumb {
+    box-shadow: var(--focus-ring);
+  }
+
+  /* Native colour well — square swatch inside a bordered control */
+  .color-picker {
+    @apply shrink-0 cursor-pointer rounded-md border border-input bg-card p-1;
+    height: var(--space-10);
+    width: var(--space-10);
+    transition: border-color var(--duration-fast) var(--ease-out);
+  }
+  .color-picker:hover {
+    border-color: hsl(var(--foreground) / 0.25);
+  }
+  .color-picker:focus-visible {
+    outline: none;
+    border-color: hsl(var(--ring) / 0.55);
+    box-shadow: var(--focus-ring);
+  }
+  .color-picker::-webkit-color-swatch-wrapper {
+    padding: 2px;
+  }
+  .color-picker::-webkit-color-swatch {
+    border: none;
+    border-radius: calc(var(--radius) - 4px);
+  }
+  .color-picker::-moz-color-swatch {
+    border: none;
+    border-radius: calc(var(--radius) - 4px);
+  }
+
+  /* Preset swatch button — square, bordered, ringed when active */
+  .swatch {
+    @apply h-7 w-7 shrink-0 rounded-md border border-border;
+    transition: box-shadow var(--duration-fast) var(--ease-out);
+  }
+  .swatch[aria-pressed="true"] {
+    box-shadow: 0 0 0 2px hsl(var(--card)), 0 0 0 4px hsl(var(--ring));
+  }
+  .swatch:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+
   .card {
     @apply rounded-lg border border-border bg-card p-6 text-card-foreground;
     box-shadow: var(--shadow-card);
@@ -336,5 +493,131 @@
 
   .divider {
     @apply h-px w-full border-border bg-border;
+  }
+
+  /* Technical section label — mono, uppercase, brand ink (no pill) */
+  .eyebrow {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-brand-text;
+  }
+
+  /* Floating navbar — controls sit on the dark glass surface in both themes */
+  .nav-surface .btn-outline {
+    @apply border-white/15 bg-white/5 text-white/85;
+  }
+  .nav-surface .btn-outline:hover:not(:disabled) {
+    @apply bg-white/10 text-white;
+  }
+  .nav-surface .btn:focus-visible {
+    box-shadow: 0 0 0 3px hsl(var(--brand) / 0.4);
+  }
+}
+
+.hero-qr-stage {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.hero-qr-stage::before {
+  position: absolute;
+  z-index: 0;
+  inset: 12% 8%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgb(0 229 153 / 0.13), transparent 70%);
+  content: "";
+  filter: blur(26px);
+  pointer-events: none;
+}
+
+.hero-qr-card {
+  position: relative;
+  z-index: 1;
+  animation: hero-qr-float 8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-qr-art {
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero-qr-art::before,
+.hero-qr-art::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+}
+
+.hero-qr-art::before {
+  background: radial-gradient(ellipse at center, rgb(0 229 153 / 0.09), transparent 68%);
+  animation: hero-qr-illumination 8s ease-in-out infinite;
+}
+
+.hero-qr-art::after {
+  top: 0;
+  bottom: auto;
+  height: 24%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgb(0 229 153 / 0.035) 42%,
+    rgb(0 229 153 / 0.24) 50%,
+    rgb(0 229 153 / 0.08) 53%,
+    transparent
+  );
+  filter: drop-shadow(0 0 5px rgb(0 229 153 / 0.25));
+  transform: translateY(-115%);
+  animation: hero-qr-scan 8s ease-in-out infinite;
+}
+
+@keyframes hero-qr-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes hero-qr-illumination {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes hero-qr-scan {
+  0% {
+    transform: translateY(-115%);
+  }
+  74%,
+  100% {
+    transform: translateY(420%);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-qr-stage {
+    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hero-qr-stage:hover {
+    transform: rotateX(1deg) rotateY(-1deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-qr-card,
+  .hero-qr-art::before {
+    animation: none;
+  }
+
+  .hero-qr-art::after {
+    display: none;
   }
 }

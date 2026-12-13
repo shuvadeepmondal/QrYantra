@@ -4,7 +4,7 @@
   <img src="./public/QrYantra.png" alt="QrYantra logo" width="160">
 </p>
 
-QrYantra is a browser-based QR code generator. Customize QR code appearance, add an optional logo, and export your result as a PNG or SVG.
+QrYantra is a client-side QR studio for creating branded QR codes. Customize colours, size, margin, and error correction, add a centre logo, preview changes live, then export as PNG or SVG — all in your browser.
 
 ## Features
 

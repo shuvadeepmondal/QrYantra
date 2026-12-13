@@ -8,7 +8,7 @@ type BeforeInstallPromptEvent = Event & {
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>
 }
 
-const buttonClass = "btn btn-outline btn-sm"
+const buttonClass = "btn btn-outline btn-sm h-10 sm:h-11 sm:px-4"
 
 export default function InstallButton() {
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null)
@@ -79,12 +79,11 @@ export default function InstallButton() {
           title="Add to Home Screen"
           aria-expanded={iosVisible}
         >
-          <Share className="h-4 w-4" />
-          <span className="hidden sm:inline">Install</span>
+          <Share className="h-4 w-4" aria-hidden="true" />
         </button>
         {iosVisible && (
           <div
-            className="absolute right-0 top-full z-20 mt-2 w-60 rounded-lg border border-border bg-card p-3 text-sm shadow-lift"
+            className="absolute right-0 top-full z-20 mt-2 w-48 max-w-[calc(100vw_-_10rem)] rounded-lg border border-border bg-card p-3 text-sm shadow-lift sm:w-60"
             role="status"
           >
             <p className="font-medium mb-1">Add to Home Screen</p>
@@ -107,8 +106,7 @@ export default function InstallButton() {
         aria-label="Install app"
         title="Install app"
       >
-        <Download className="h-4 w-4" />
-        <span className="hidden sm:inline">Install</span>
+        <Download className="h-4 w-4" aria-hidden="true" />
       </button>
     )
   }

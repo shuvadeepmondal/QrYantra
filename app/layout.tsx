@@ -20,8 +20,47 @@ const manrope = Manrope({
 })
 
 export const metadata: Metadata = {
-  title: 'QrYantra - Beautiful QR Code Generator',
-  description: 'Create beautiful, customizable QR codes with QrYantra.',
+  metadataBase: new URL('https://qr-yantra.vercel.app'),
+  applicationName: 'QrYantra',
+  title: {
+    default: 'QrYantra - Craft QR Codes Your Way',
+    template: '%s | QrYantra',
+  },
+  description: 'Turn links, text, and ideas into distinctive QR codes with live previews, custom colors, and branded logos.',
+  keywords: ['QR code generator', 'custom QR codes', 'free QR code', 'QR code maker', 'QrYantra'],
+  authors: [{ name: 'Shuvadeep Mondal' }],
+  creator: 'Shuvadeep Mondal',
+  publisher: 'Shuvadeep Mondal',
+  category: 'technology',
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: '/',
+    siteName: 'QrYantra',
+    title: 'QrYantra - Craft QR Codes Your Way',
+    description: 'Turn links, text, and ideas into distinctive QR codes with live previews, custom colors, and branded logos.',
+    images: [
+      {
+        url: '/QrYantra.png',
+        width: 512,
+        height: 512,
+        alt: 'QrYantra',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary',
+    title: 'QrYantra - Craft QR Codes Your Way',
+    description: 'Turn links, text, and ideas into distinctive QR codes with live previews, custom colors, and branded logos.',
+    images: ['/QrYantra.png'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   icons: {
     icon: '/QrYantra.png',
     shortcut: '/QrYantra.png',
@@ -39,8 +78,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: 'cover',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F7F5F0' },
-    { media: '(prefers-color-scheme: dark)', color: '#181713' },
+    { media: '(prefers-color-scheme: light)', color: '#F1F5F3' },
+    { media: '(prefers-color-scheme: dark)', color: '#0C1311' },
   ],
 }
 

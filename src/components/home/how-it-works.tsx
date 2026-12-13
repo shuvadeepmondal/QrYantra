@@ -17,25 +17,23 @@ const STEPS = [
 
 export default function HowItWorks() {
   return (
-    <section className="border-b border-border/70 bg-surface-muted/60">
+    <section className="border-b border-border bg-surface-muted/60">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <div className="max-w-xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-text">How it works</p>
+          <p className="eyebrow">How it works</p>
           <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
             From idea to shareable code in three steps.
           </h2>
         </div>
 
-        <ol className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
+        <ol className="mt-10 grid gap-8 md:grid-cols-3">
           {STEPS.map((step, i) => (
-            <li key={step.title} className="relative">
+            <li key={step.title}>
               <div className="flex items-center gap-4">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-brand text-base font-bold text-brand-fg shadow-[0_10px_24px_-16px_hsl(var(--brand)/0.9)]">
-                  {i + 1}
+                <span className="font-mono text-[11px] font-medium tracking-[0.2em] text-brand-text">
+                  {String(i + 1).padStart(2, "0")}
                 </span>
-                {i < STEPS.length - 1 && (
-                  <span aria-hidden="true" className="hidden h-px flex-1 bg-border md:block" />
-                )}
+                <span aria-hidden="true" className="h-px flex-1 bg-border" />
               </div>
               <h3 className="mt-5 text-lg font-semibold">{step.title}</h3>
               <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">{step.copy}</p>

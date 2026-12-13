@@ -5,28 +5,24 @@ import { ArrowRight } from "lucide-react"
 
 export default function FinalCta() {
   return (
-    <section
-      className="relative overflow-hidden"
-      style={{
-        backgroundImage:
-          "radial-gradient(55% 70% at 50% 0%, hsl(var(--brand) / 0.16), transparent 70%), linear-gradient(180deg, hsl(var(--brand-tint)), hsl(var(--background)))",
-      }}
-    >
-      <div className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6 sm:py-24">
-        <span className="badge border-brand-line bg-card text-brand-text">Free · private · instant</span>
+    <section className="relative overflow-hidden">
+      <div aria-hidden="true" className="grid-texture absolute inset-0" />
+
+      <div className="relative mx-auto max-w-6xl px-4 py-16 text-center sm:px-6 sm:py-24">
+        <p className="eyebrow">Free · private · instant</p>
 
         <h2 className="mx-auto mt-6 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">
-          Make your first brand-ready QR code in seconds.
+          Make your first brand&#8209;ready QR code in seconds.
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
-          Open the generator, type your link, tune the colours and export — no sign-up, no watermark, nothing sent to
-          a server.
+          Open the generator, type your link, tune the colours and export — no sign-up, no watermark, nothing sent
+          to a server.
         </p>
 
         <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
           <Link
             href="/generator"
-            className="btn btn-lg group border-transparent bg-brand font-semibold text-brand-fg shadow-[0_18px_36px_-18px_hsl(var(--brand)/0.95)] hover:-translate-y-0.5 hover:bg-brand-hover"
+            className="btn btn-lg btn-primary group font-semibold shadow-[0_12px_28px_-18px_hsl(var(--primary)/0.9)] hover:-translate-y-0.5"
           >
             Generate QR Code
             <ArrowRight
@@ -39,7 +35,7 @@ export default function FinalCta() {
           </a>
         </div>
 
-        <p className="mt-6 text-xs text-muted-foreground">
+        <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
           Works offline · PNG &amp; SVG export · 100% client-side
         </p>
       </div>
