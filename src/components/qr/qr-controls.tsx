@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useMemo, useRef, useState } from "react"
-import { useQR } from "@/contexts/qr-context"
+import { useQR, type QRSettings } from "@/contexts/qr-context"
 import { Trash2, Upload, Palette, SlidersHorizontal } from 'lucide-react'
 
 export default function QRControls() {
@@ -31,20 +31,20 @@ export default function QRControls() {
         </label>
         <textarea
           id="qr-text"
-          className="w-full min-h-24 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-500/50 transition-shadow"
+          className="textarea"
           placeholder="Enter text or URL to encode..."
           value={tempText}
           onChange={(e) => setTempText(e.target.value)}
           spellCheck={false}
         />
-        <p className="text-xs text-gray-500 dark:text-zinc-400">
+        <p className="text-xs text-muted-foreground">
           Tip: Keep content concise for best scan reliability.
         </p>
       </div>
 
       <fieldset className="grid gap-4">
         <legend className="text-sm font-medium flex items-center gap-2 mb-1">
-          <SlidersHorizontal className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+          <SlidersHorizontal className="h-4 w-4 text-muted-foreground" />
           Size & Quality
         </legend>
         <RangeRow
@@ -75,9 +75,9 @@ export default function QRControls() {
             </label>
             <select
               id="ecc"
-              className="h-10 rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 text-sm outline-none focus:ring-2 focus:ring-emerald-500/50"
+              className="input select"
               value={settings.ecc}
-              onChange={(e) => setSettings((s) => ({ ...s, ecc: e.target.value as any }))}
+              onChange={(e) => setSettings((s) => ({ ...s, ecc: e.target.value as QRSettings["ecc"] }))}
             >
               <option value="L">L (Low)</option>
               <option value="M">M (Medium)</option>
@@ -103,7 +103,7 @@ export default function QRControls() {
 
       <fieldset className="grid gap-4">
         <legend className="text-sm font-medium flex items-center gap-2 mb-1">
-          <Palette className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+          <Palette className="h-4 w-4 text-muted-foreground" />
           Branding (optional)
         </legend>
         <div className="grid gap-3 sm:grid-cols-5">
@@ -123,7 +123,7 @@ export default function QRControls() {
               <button
                 type="button"
                 onClick={() => fileRef.current?.click()}
-                className="inline-flex h-10 items-center gap-2 rounded-md border border-zinc-200 dark:border-zinc-800 px-3 text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors"
+                className="btn btn-outline"
               >
                 <Upload className="h-4 w-4" />
                 Upload Logo
@@ -135,14 +135,14 @@ export default function QRControls() {
                     if (fileRef.current) fileRef.current.value = ""
                     setSettings((s) => ({ ...s, logoFile: null }))
                   }}
-                  className="inline-flex h-10 items-center gap-2 rounded-md border border-zinc-200 dark:border-zinc-800 px-3 text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors"
+                  className="btn btn-outline"
                 >
                   <Trash2 className="h-4 w-4" />
                   Remove
                 </button>
               )}
             </div>
-            <p className="text-xs text-gray-500 dark:text-zinc-400 line-clamp-1" aria-live="polite">
+            <p className="text-xs text-muted-foreground line-clamp-1" aria-live="polite">
               {fileName || "PNG, JPG, WEBP, or SVG. Max few MBs recommended."}
             </p>
           </div>
@@ -168,7 +168,7 @@ export default function QRControls() {
             suffix="px"
           />
         </div>
-        <p className="text-xs text-gray-500 dark:text-zinc-400">
+        <p className="text-xs text-muted-foreground">
           Use higher error correction (Q or H) when adding a logo for reliable scanning.
         </p>
       </fieldset>
@@ -177,7 +177,7 @@ export default function QRControls() {
         <button
           type="button"
           onClick={reset}
-          className="inline-flex h-10 items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-800 px-4 text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors"
+          className="btn btn-outline"
         >
           Reset
         </button>
@@ -213,7 +213,7 @@ function RangeRow({
         <label htmlFor={id} className="text-xs font-medium">
           {label}
         </label>
-        <span className="text-xs text-gray-500 dark:text-zinc-400 tabular-nums">
+        <span className="text-xs text-muted-foreground tabular-nums">
           {format ? format(value) : value}
           {suffix ? ` ${suffix}` : ""}
         </span>
@@ -226,7 +226,7 @@ function RangeRow({
         step={step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="accent-emerald-600"
+        className="accent-primary"
       />
     </div>
   )
@@ -252,7 +252,7 @@ function ColorField({
         <input
           id={`${id}-color`}
           type="color"
-          className="h-10 w-10 rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-1"
+          className="h-10 w-10 rounded-md border border-border bg-card p-1"
           value={value}
           onChange={(e) => onChange(e.target.value)}
           aria-label={`${label} color picker`}
@@ -262,7 +262,7 @@ function ColorField({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           spellCheck={false}
-          className="flex-1 h-10 rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 text-sm outline-none focus:ring-2 focus:ring-emerald-500/50"
+          className="input flex-1"
           aria-label={`${label} hex value`}
         />
       </div>

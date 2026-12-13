@@ -8,8 +8,7 @@ type BeforeInstallPromptEvent = Event & {
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>
 }
 
-const buttonClass =
-  "inline-flex items-center gap-2 rounded-md border border-zinc-200 dark:border-zinc-800 px-3 py-2 text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors"
+const buttonClass = "btn btn-outline btn-sm"
 
 export default function InstallButton() {
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null)
@@ -85,11 +84,11 @@ export default function InstallButton() {
         </button>
         {iosVisible && (
           <div
-            className="absolute right-0 top-full mt-2 w-60 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3 text-sm shadow-lg z-20"
+            className="absolute right-0 top-full z-20 mt-2 w-60 rounded-lg border border-border bg-card p-3 text-sm shadow-lift"
             role="status"
           >
             <p className="font-medium mb-1">Add to Home Screen</p>
-            <p className="text-xs leading-relaxed text-gray-600 dark:text-zinc-400">
+            <p className="text-xs leading-relaxed text-muted-foreground">
               Tap the <strong>Share</strong> icon in Safari, then choose{" "}
               <strong>Add to Home Screen</strong>.
             </p>

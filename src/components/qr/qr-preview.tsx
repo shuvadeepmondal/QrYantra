@@ -91,15 +91,15 @@ export default function QRPreview() {
   return (
     <div className="grid gap-4">
       <div
-        className="relative aspect-square w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[linear-gradient(120deg,rgba(16,185,129,.08),transparent),linear-gradient(0deg,rgba(0,0,0,.02),transparent)] grid place-items-center overflow-hidden"
+        className="relative aspect-square w-full overflow-hidden rounded-xl border border-border bg-[linear-gradient(120deg,rgba(32,33,36,.05),transparent),linear-gradient(0deg,rgba(32,33,36,.02),transparent)] grid place-items-center"
         aria-live="polite"
       >
         <div className="absolute inset-0 pointer-events-none [mask-image:radial-gradient(transparent,black_70%)]" />
         {loading && (
           <div className="absolute inset-0 grid place-items-center">
             <div className="flex flex-col items-center gap-3">
-              <RefreshCcw className="h-5 w-5 animate-spin text-emerald-600" />
-              <span className="text-xs text-gray-500 dark:text-zinc-400">Generating...</span>
+              <RefreshCcw className="h-5 w-5 animate-spin text-foreground" />
+              <span className="text-xs text-muted-foreground">Generating...</span>
             </div>
           </div>
         )}
@@ -112,7 +112,7 @@ export default function QRPreview() {
             className="w-full h-full object-contain animate-in fade-in zoom-in-50 duration-300"
           />
         ) : (
-          <div className="text-center text-sm text-gray-500 dark:text-zinc-400 px-6">
+          <div className="text-center text-sm text-muted-foreground px-6">
             Enter content on the left to preview your QR code here.
           </div>
         )}
@@ -123,7 +123,7 @@ export default function QRPreview() {
           type="button"
           onClick={() => downloadPNG(canvasRef.current, suggestedFileName(settings.text))}
           disabled={!dataUrl}
-          className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          className="btn btn-primary"
           aria-disabled={!dataUrl}
         >
           <ImageDown className="h-4 w-4" />
@@ -133,7 +133,7 @@ export default function QRPreview() {
           type="button"
           onClick={() => downloadSVG(svgText, suggestedFileName(settings.text))}
           disabled={!svgText}
-          className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="btn btn-outline"
           aria-disabled={!svgText}
           title={settings.logoFile ? "SVG export excludes logo overlay" : undefined}
         >
@@ -149,15 +149,15 @@ export default function QRPreview() {
             window.setTimeout(() => setCopied(null), 1200)
           }}
           disabled={!dataUrl}
-          className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="btn btn-outline"
           aria-disabled={!dataUrl}
         >
-          {copied === "png" ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4" />}
+          {copied === "png" ? <Check className="h-4 w-4 text-foreground" /> : <Copy className="h-4 w-4" />}
           {copied === "png" ? "Copied" : "Copy PNG"}
         </button>
       </div>
 
-      <p className="text-xs text-gray-500 dark:text-zinc-400">
+      <p className="text-xs text-muted-foreground">
         SVG export is vector and logo-free. PNG export includes logo overlays when provided.
       </p>
     </div>
@@ -267,7 +267,7 @@ async function copyImageToClipboard(dataUrl: string) {
   try {
     const res = await fetch(dataUrl)
     const blob = await res.blob()
-    // @ts-ignore - ClipboardItem is not in TS lib in some environments
+    // ClipboardItem may be missing from the TS lib in some environments
     const item = new ClipboardItem({ [blob.type]: blob })
     await navigator.clipboard.write([item])
     return true
